@@ -142,7 +142,11 @@ class ReplayWebPageFormatter extends FileFormatterBase {
     if ($media instanceof MediaInterface && $media->hasField('field_base_url') && $media->hasField('field_media_file')) {
       // Get direct path to file.
       $fid = $media->getSource()->getSourceFieldValue($media);
-      $file = $this->entityTypeManager->getStorage('file')->load($fid);
+      $file = $fid ? $this->entityTypeManager->getStorage('file')->load($fid) : NULL;
+      if (!$file) {
+        // No file, or the file entity was deleted: nothing to play.
+        return $element;
+      }
       $uri = $file->getFileUri();
       $url = $this->fileUrlGenerator->generateAbsoluteString($uri);
 
