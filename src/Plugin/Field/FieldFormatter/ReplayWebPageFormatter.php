@@ -118,6 +118,7 @@ class ReplayWebPageFormatter extends FileFormatterBase {
       '#type' => 'checkbox',
       '#title' => $this->t('No sandbox'),
       '#description' => $this->t('Check to prevent iframe from being wrapped in sandbox. Only check for trusted sites.'),
+      '#default_value' => $this->getSetting('no_sandbox'),
     ];
 
     return $elements;
