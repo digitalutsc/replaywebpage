@@ -10,6 +10,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Field\FieldDefinitionInterface;
+use Drupal\media\MediaInterface;
 
 /**
  * Plugin implementation of the 'ReplayWebPage formatter' formatter.
@@ -138,7 +139,7 @@ class ReplayWebPageFormatter extends FileFormatterBase {
     /** @var \Drupal\media\Entity\Media $media */
     $media = $items->getEntity();
 
-    if ($media->hasField('field_base_url') && $media->hasField('field_media_file')) {
+    if ($media instanceof MediaInterface && $media->hasField('field_base_url') && $media->hasField('field_media_file')) {
       // Get direct path to file.
       $fid = $media->getSource()->getSourceFieldValue($media);
       $file = $this->entityTypeManager->getStorage('file')->load($fid);
