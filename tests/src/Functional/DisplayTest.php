@@ -63,7 +63,7 @@ class DisplayTest extends BrowserTestBase {
     $this->drupalLogin($user);
 
     // Set view.
-    $this->drupalGet('admin/structure/media/manage/web_archive/display');
+    $this->drupalGet('admin/structure/media/manage/web_archive/display/default');
     $data = [];
     $data['fields[field_media_file][type]'] = 'replaywebpage_formatter';
     $this->submitForm($data, 'Save');
@@ -112,7 +112,7 @@ class DisplayTest extends BrowserTestBase {
     $this->submitForm($data, 'Save');
 
     // Set content view.
-    $this->drupalGet('admin/structure/types/manage/content/display');
+    $this->drupalGet('admin/structure/types/manage/content/display/default');
     $data = [];
     $data['fields[field_web_archive][type]'] = 'entity_reference_entity_view';
     $this->submitForm($data, 'Save');

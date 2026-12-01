@@ -2,6 +2,9 @@ replaywebpage.index:
   path: '/replay/index.html'
   defaults:
     _controller: '\Drupal\replaywebpage\Controller\JsWorkerController::serveindex'
+    # Browsers refuse a service worker (or its scope page) behind a redirect, so
+    # the Redirect module's route normalizer must never redirect these URLs.
+    _disable_route_normalizer: TRUE
   requirements:
     _permission: 'access content' 
 
@@ -9,5 +12,8 @@ replaywebpage.sw:
   path: '/replay/sw.js'
   defaults:
     _controller: '\Drupal\replaywebpage\Controller\JsWorkerController::servereplay'
+    # Browsers refuse a service worker (or its scope page) behind a redirect, so
+    # the Redirect module's route normalizer must never redirect these URLs.
+    _disable_route_normalizer: TRUE
   requirements:
     _permission: 'access content'

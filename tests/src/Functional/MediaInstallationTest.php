@@ -51,7 +51,7 @@ class MediaInstallationTest extends BrowserTestBase {
     ];
     $user = $this->drupalCreateUser($permissions);
     $this->drupalLogin($user);
-    $this->drupalGet('admin/structure/media/manage/web_archive/display');
+    $this->drupalGet('admin/structure/media/manage/web_archive/display/default');
     $this->assertSession()->optionExists('edit-fields-field-media-file-type', 'ReplayWebPage formatter');
   }
 
