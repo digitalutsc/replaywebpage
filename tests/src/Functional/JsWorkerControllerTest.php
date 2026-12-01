@@ -38,6 +38,21 @@ class JsWorkerControllerTest extends ReplayWebPageTestBase {
   }
 
   /**
+   * Tests that the Redirect module's route normalizer leaves both routes alone.
+   *
+   * A browser refuses to register a service worker whose script is behind a
+   * redirect. Behind nginx rules that add ?q=<path> (isle-buildkit's
+   * drupal.defaults.conf for .js files), the normalizer redirected
+   * /replay/sw.js to a URL with that query, so the player never loaded.
+   */
+  public function testRoutesOptOutOfRouteNormalizer() {
+    $provider = \Drupal::service('router.route_provider');
+    foreach (['replaywebpage.sw', 'replaywebpage.index'] as $name) {
+      $this->assertTrue($provider->getRouteByName($name)->getDefault('_disable_route_normalizer'), $name);
+    }
+  }
+
+  /**
    * Tests that both routes need the "access content" permission.
    */
   public function testAccess() {
